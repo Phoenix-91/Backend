@@ -35,10 +35,18 @@ const deleteUser = (req, res) => {
   res.status(204).send();
 };
 
+const loginUser = (req, res) => {
+  const { email, password } = req.body;
+  const user = users.find(u => u.email === email && u.password === password);
+  if (!user) return res.status(401).json({ message: 'Invalid credentials' });
+  res.json({ message: 'Login successful', user: { id: user.id, name: user.name, email: user.email } });
+};
+
 module.exports = {
   getAllUsers,
   getUserById,
   createUser,
   updateUser,
-  deleteUser
+  deleteUser,
+  loginUser
 };

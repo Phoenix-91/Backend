@@ -37,10 +37,23 @@ const deleteProduct = (req, res) => {
   res.status(204).send();
 };
 
+const searchProducts = (req, res) => {
+  const { q, category } = req.query;
+  let filtered = products;
+  if (q) {
+    filtered = filtered.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || p.description.toLowerCase().includes(q.toLowerCase()));
+  }
+  if (category) {
+    filtered = filtered.filter(p => p.category.toLowerCase() === category.toLowerCase());
+  }
+  res.json(filtered);
+};
+
 module.exports = {
   getAllProducts,
   getProductById,
   createProduct,
   updateProduct,
-  deleteProduct
+  deleteProduct,
+  searchProducts
 };
