@@ -12,7 +12,8 @@ const getOrderById = (req, res) => {
 };
 
 const createOrder = (req, res) => {
-  const { userId, products: orderProducts } = req.body; // orderProducts: [{productId, quantity}]
+  const { products: orderProducts } = req.body; // orderProducts: [{productId, quantity}]
+  const userId = req.user.id; // Get userId from authenticated user
   let total = 0;
   for (let item of orderProducts) {
     const product = products.find(p => p.id == item.productId);
