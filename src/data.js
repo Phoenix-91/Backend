@@ -12,7 +12,7 @@ let nextProductId = 4;
 let nextUserId = 3;
 let nextOrderId = 1;
 
-module.exports = {
+export {
   products,
   users,
   orders,

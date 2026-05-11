@@ -1,6 +1,9 @@
-require('dotenv').config();
+import 'dotenv/config.js';
+import express from 'express';
+import productRoutes from './src/routes/productRoutes.js';
+import userRoutes from './src/routes/userRoutes.js';
+import orderRoutes from './src/routes/orderRoutes.js';
 
-const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -8,9 +11,6 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 // Routes
-const productRoutes = require('./src/routes/productRoutes');
-const userRoutes = require('./src/routes/userRoutes');
-const orderRoutes = require('./src/routes/orderRoutes');
 
 app.use('/api/products', productRoutes);
 app.use('/api/users', userRoutes);

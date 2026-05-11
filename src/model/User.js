@@ -1,4 +1,4 @@
-const bcrypt = require('bcryptjs');
+import bcrypt from 'bcryptjs';
 
 class User {
   constructor(id, name, email, password) {
@@ -14,4 +14,4 @@ class User {
   }
 }
 
-module.exports = User;
+export default User;

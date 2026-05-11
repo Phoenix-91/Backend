@@ -1,7 +1,8 @@
-const User = require('../model/User');
-const { users, nextUserId } = require('../data');
-const jwt = require('jsonwebtoken');
-const { body, validationResult } = require('express-validator');
+import User from '../model/User.js';
+import { users, nextUserId } from '../data.js';
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
+import { body, validationResult } from 'express-validator';
 
 const getAllUsers = (req, res) => {
   res.json(users);
@@ -35,7 +36,7 @@ const updateUser = (req, res) => {
   const { name, email, password } = req.body;
   user.name = name || user.name;
   user.email = email || user.email;
-  if (password) user.password = require('bcryptjs').hashSync(password, 10);
+  if (password) user.password = bcrypt.hashSync(password, 10);
   res.json(user);
 };
 
@@ -62,7 +63,7 @@ const loginUser = [
   }
 ];
 
-module.exports = {
+export {
   getAllUsers,
   getUserById,
   createUser,

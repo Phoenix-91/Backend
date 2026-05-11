@@ -1,5 +1,5 @@
-const Order = require('../model/Order');
-const { orders, nextOrderId, products } = require('../data');
+import Order from '../model/Order.js';
+import { orders, nextOrderId, products } from '../data.js';
 
 const getAllOrders = (req, res) => {
   res.json(orders);
@@ -40,7 +40,7 @@ const deleteOrder = (req, res) => {
   res.status(204).send();
 };
 
-module.exports = {
+export {
   getAllOrders,
   getOrderById,
   createOrder,

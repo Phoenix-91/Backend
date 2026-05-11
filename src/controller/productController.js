@@ -1,5 +1,5 @@
-const Product = require('../model/Product');
-const { products, nextProductId } = require('../data');
+import Product from '../model/Product.js';
+import { products, nextProductId } from '../data.js';
 
 const getAllProducts = (req, res) => {
   res.json(products);
@@ -47,6 +47,15 @@ const searchProducts = (req, res) => {
     filtered = filtered.filter(p => p.category.toLowerCase() === category.toLowerCase());
   }
   res.json(filtered);
+};
+
+export {
+  getAllProducts,
+  getProductById,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+  searchProducts
 };
 
 module.exports = {

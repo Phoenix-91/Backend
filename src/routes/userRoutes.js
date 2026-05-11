@@ -1,13 +1,16 @@
-const express = require('express');
+//Importing the nessary modules
+import express from 'express';
+import { createUser, loginUser, getAllUsers, getUserById, updateUser, deleteUser } from '../controller/userController.js';
+import { authenticateToken } from '../middleware/auth.js';  
+
 const router = express.Router();
-const userController = require('../controller/userController');
-const { authenticateToken } = require('../middleware/auth');
 
-router.get('/', userController.getAllUsers);
-router.get('/:id', userController.getUserById);
-router.post('/', userController.createUser);
-router.put('/:id', authenticateToken, userController.updateUser);
-router.delete('/:id', authenticateToken, userController.deleteUser);
-router.post('/login', userController.loginUser);
+//route
+router.get('/', getAllUsers);
+router.get('/:id', getUserById);
+router.post('/register', createUser);
+router.post('/login', loginUser);
+router.put('/:id', updateUser);
+router.delete('/:id', deleteUser);
 
-module.exports = router;
+export default router;
