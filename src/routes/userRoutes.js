@@ -1,16 +1,15 @@
-//Importing the nessary modules
 import express from 'express';
-import { createUser, loginUser, getAllUsers, getUserById, updateUser, deleteUser } from '../controller/userController.js';
-import { authenticateToken } from '../middleware/auth.js';  
+import { registerUser, loginUser, getAllUsers, getUserById } from '../controller/userController.js';
+import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
-//route
-router.get('/', getAllUsers);
-router.get('/:id', getUserById);
-router.post('/register', createUser);
+// Public routes
+router.post('/register', registerUser);
 router.post('/login', loginUser);
-router.put('/:id', updateUser);
-router.delete('/:id', deleteUser);
+
+// Protected routes (require authentication)
+router.get('/', authenticateToken, getAllUsers);
+router.get('/:id', authenticateToken, getUserById);
 
 export default router;

@@ -1,16 +1,11 @@
-import bcrypt from 'bcryptjs';
-
+// User model - stores user data
 class User {
   constructor(id, name, email, password) {
     this.id = id;
     this.name = name;
     this.email = email;
-    this.password = bcrypt.hashSync(password, 10); // Hash password
-  }
-
-  // Method to check password
-  checkPassword(password) {
-    return bcrypt.compareSync(password, this.password);
+    this.password = password; // Password should be hashed before passing to constructor
+    this.createdAt = new Date();
   }
 }
 

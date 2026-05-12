@@ -1,8 +1,6 @@
 import 'dotenv/config.js';
 import express from 'express';
-import productRoutes from './src/routes/productRoutes.js';
 import userRoutes from './src/routes/userRoutes.js';
-import orderRoutes from './src/routes/orderRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,14 +9,11 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 // Routes
-
-app.use('/api/products', productRoutes);
 app.use('/api/users', userRoutes);
-app.use('/api/orders', orderRoutes);
 
-// Basic route
+// Health check route
 app.get('/', (req, res) => {
-  res.json({ message: 'E-commerce API' });
+  res.json({ message: 'User Registration Backend API' });
 });
 
 // Start server
